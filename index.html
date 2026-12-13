@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neutral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dunesday</title>
+  <meta name="description" content="Dunesday: get ready for Avengers: Doomsday or Dune: Part Three.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="site-title">Dunesday</h1>
+    <p class="countdown" id="countdown" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <!-- Step 1: movie pick -->
+    <section id="step-pick" class="step" aria-labelledby="pick-heading">
+      <h2 id="pick-heading" class="prompt">Which movie do you need to be ready for?</h2>
+      <div class="choices">
+        <button type="button" class="choice choice-avengers" data-movie="avengers">
+          <span class="choice-title">Avengers: Doomsday</span>
+          <span class="choice-sub">Heroes, villains and a whole lot of green.</span>
+        </button>
+        <button type="button" class="choice choice-dune" data-movie="dune">
+          <span class="choice-title">Dune: Part Three</span>
+          <span class="choice-sub">Sand, spice and the desert of Arrakis.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: quiz (Session 2 fills this in) -->
+    <section id="step-quiz" class="step" hidden aria-labelledby="quiz-heading">
+      <div class="bar">
+        <p class="picked">You're prepping for <strong id="picked-movie"></strong></p>
+        <button type="button" class="switch-btn" id="switch-movie">Switch movie</button>
+      </div>
+      <div class="card">
+        <h2 id="quiz-heading">Quick quiz coming next</h2>
+        <p>A short, easy quiz about the story so far is on its way. No pressure, and no spoilers.</p>
+        <button type="button" class="btn" id="skip-quiz" disabled>Skip to my prep plan</button>
+      </div>
+    </section>
+
+    <!-- Step 3: prep plan (Session 3 fills this in) -->
+    <section id="step-plan" class="step" hidden aria-labelledby="plan-heading">
+      <div class="bar">
+        <p class="picked">You're prepping for <strong id="picked-movie-plan"></strong></p>
+        <button type="button" class="switch-btn" id="switch-movie-plan">Switch movie</button>
+      </div>
+      <div class="card">
+        <h2 id="plan-heading">Your prep plan</h2>
+        <p>Coming soon.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dunesday is a fan-made prep site. Not affiliated with Marvel or Warner Bros.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
