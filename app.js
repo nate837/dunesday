@@ -73,29 +73,50 @@
         { value: "none", text: "Nope, this is my first" },
         { value: "part1", text: "Just Part One" },
         { value: "both", text: "Part One and Part Two" },
-        { value: "classic", text: "Those, plus the older Dune movie or show" }
+        { value: "classic", text: "Those, plus the older Dune movie or show" },
+        { value: "idk", text: "I don't know" }
       ] },
-      { id: "memory", q: "How well do you remember the story so far?", a: [
-        { value: "fuzzy", text: "Pretty fuzzy, honestly" },
-        { value: "some", text: "I remember the highlights" },
-        { value: "great", text: "I've got it down" }
+      { id: "atreides", q: "In the first Dune movie, who is behind the attack that destroys House Atreides?", a: [
+        { value: "fremen", text: "The Fremen" },
+        { value: "harkonnen", text: "House Harkonnen, with the Emperor's secret help", correct: true },
+        { value: "bene", text: "The Bene Gesserit" },
+        { value: "idk", text: "I don't know" }
       ] },
-      { id: "excited", q: "What are you most excited for?", a: [
-        { value: "worms", text: "Sandworms, obviously" },
-        { value: "characters", text: "Seeing where the characters end up" },
-        { value: "visuals", text: "The desert visuals and music" },
-        { value: "fun", text: "Just a fun movie night" }
+      { id: "spice", q: "Why is the desert planet Arrakis so important?", a: [
+        { value: "home", text: "It's the Emperor's home planet" },
+        { value: "water", text: "It's the only planet with oceans" },
+        { value: "spice", text: "It's where spice comes from, which makes space travel possible", correct: true },
+        { value: "idk", text: "I don't know" }
       ] },
-      { id: "watch", q: "How are you planning to watch?", a: [
-        { value: "theater", text: "In the theater on opening weekend" },
-        { value: "home", text: "At home when it streams" },
-        { value: "unsure", text: "Haven't decided yet" }
+      { id: "fremen", q: "Who are the Fremen?", a: [
+        { value: "desert", text: "The people of the desert on Arrakis, who Paul joins", correct: true },
+        { value: "soldiers", text: "The Emperor's soldiers" },
+        { value: "smugglers", text: "A gang of spice smugglers" },
+        { value: "idk", text: "I don't know" }
       ] },
-      { id: "vibe", q: "What's your movie-night vibe?", a: [
-        { value: "snacks", text: "Snacks everywhere" },
-        { value: "rewatch", text: "A rewatch beforehand" },
-        { value: "friends", text: "Watching with friends" },
-        { value: "solo", text: "Just me and the movie" }
+      { id: "bene", q: "Who are the Bene Gesserit?", a: [
+        { value: "guard", text: "The Emperor's royal guard" },
+        { value: "sisters", text: "A secret sisterhood with special training and long-term plans", correct: true },
+        { value: "army", text: "An army that fights for House Harkonnen" },
+        { value: "idk", text: "I don't know" }
+      ] },
+      { id: "visions", q: "What are Paul's visions mostly warning him about?", a: [
+        { value: "war", text: "A terrible holy war spreading across the galaxy in his name", correct: true },
+        { value: "stash", text: "Where to find a hidden spice stash" },
+        { value: "castle", text: "How to rebuild the Atreides castle" },
+        { value: "idk", text: "I don't know" }
+      ] },
+      { id: "throne", q: "At the end of Part Two, Paul takes the throne and plans to marry who?", a: [
+        { value: "chani", text: "Chani" },
+        { value: "irulan", text: "Princess Irulan, the Emperor's daughter", correct: true },
+        { value: "jessica", text: "Lady Jessica" },
+        { value: "idk", text: "I don't know" }
+      ] },
+      { id: "chani", q: "At the end of Part Two, what does Chani do?", a: [
+        { value: "marries", text: "She marries Paul" },
+        { value: "harkonnens", text: "She joins the Harkonnens" },
+        { value: "leaves", text: "She walks away from Paul", correct: true },
+        { value: "idk", text: "I don't know" }
       ] }
     ]
   };
@@ -269,75 +290,46 @@
     renderQuestion(false);
   }
 
-  // ---- Prep plan (Session 3) ----
-  var PLAN = {
+  // ---- Prep plan ----
+  // One topic per plot question. Wrong or "I don't know" answers add that topic's explainer and video.
+  // Right answers go under "You're solid on". Question 1 (movies seen) can add a catch-up video.
+  var PLANS = {
+    avengers: {
+      name: "Avengers: Doomsday",
+      newbie: ["none", "idk"], headStart: ["few"],
+      night: "Build a hero snack board: popcorn, green grapes or green candy, and a drink in your favorite hero's colors. Then pick a comfy seat and get ready for opening night.",
+      catchup: { id: "vz0jeesUXhc", title: "Marvel RECAP before Avengers: Doomsday", channel: "Man of Recaps" },
+      trailer: { id: "irVNGjRFZGk", title: "Avengers: Doomsday | Official Trailer | In Theaters December 18", channel: "Marvel Entertainment" },
+      order: ["tva", "endgame", "incursions", "ff", "doom", "newav", "xmen"],
+      topics: {
+        tva: { name: "Loki and the TVA", why: "The TVA (Time Variance Authority) is a secret office that keeps time on one path. It shows up in Loki, the show that opens the door to Marvel's multiverse story.", video: { id: "2ySdrMM0Jbg", title: "The TVA | Marvel Studios' Legends", channel: "Marvel Entertainment" } },
+        endgame: { name: "Endgame and Steve Rogers", why: "In Endgame, the Avengers travel through time to undo Thanos's snap, and Steve Rogers stays in the past with Peggy Carter. His choice is a big part of his story now.", video: { id: "oeJ6PoADyYs", title: "Avengers: Endgame Explained In 10 Minutes", channel: "Collider" } },
+        incursions: { name: "Incursions", why: "An incursion is when two universes crash into each other and one gets destroyed. It's one of the biggest ideas in Marvel's multiverse stories.", video: { id: "Eoe8S4Lw0Zo", title: "Why You NEED to Watch Multiverse of Madness Before Avengers: Doomsday", channel: "Marvel by Bob" } },
+        ff: { name: "The Fantastic Four", why: "The Fantastic Four are Marvel's first family of heroes: Reed, Sue, Johnny and Ben. They come from a different universe, with its own version of Earth.", video: { id: "n-h0pIi_qLc", title: "The Only Recap You Need Before The Fantastic Four: First Steps", channel: "Looper" } },
+        doom: { name: "Doctor Doom", why: "Doctor Doom is one of Marvel's biggest villains, a genius who is also a sorcerer. Robert Downey Jr. plays him, and he first showed up at the end of The Fantastic Four: First Steps.", video: { id: "GcFCIcatNc8", title: "Doctor Doom's Surprising Origins!", channel: "Marvel Entertainment" } },
+        newav: { name: "The New Avengers", why: "In Thunderbolts*, a team of misfit antiheroes is shown to the public as the New Avengers. Meanwhile, Sam Wilson (Captain America) is putting together his own Avengers team, so there are now two.", video: { id: "Kz42ozAEb48", title: "Avengers vs New Avengers: Thunderbolts Post Credit Scene Explained!", channel: "PJ Explained" } },
+        xmen: { name: "The X-Men", why: "The X-Men are a team of mutants, and some of the original movie actors are coming back, like Patrick Stewart as Professor X and Ian McKellen as Magneto. You don't need every movie, just know who they are.", video: { id: "h0kVT73AxPw", title: "X-Men RECAP: All Original Movies", channel: "Man of Recaps" } }
+      }
+    },
     dune: {
       name: "Dune: Part Three",
-      level: {
-        essentials: {
-          videos: [{ id: "5cgVDFYmUM4", title: "Dune: Part 1 RECAP", channel: "Man of Recaps" }, { id: "ryc3to4Shk4", title: "Dune: Part 2 RECAP! (Dune 2 Ultimate Story Recap)", channel: "Film Cram!" }],
-          read: "Start with the basics: Dune is set on Arrakis, a desert planet that is the only source of \"spice,\" the most valuable substance in the universe. Meet Paul Atreides and his family, the desert people called the Fremen, and the giant sandworms. That's the core of it."
-        },
-        refresher: {
-          videos: [{ id: "tY1dXkl-Tvg", title: "Dune: Part Two in Minutes | Recap", channel: "Movies in Minutes" }, { id: "poWiludgQCw", title: "Dune: Part Two | Official Trailer 3", channel: "Legendary" }],
-          read: "Quick refresher: Part One brought Paul to Arrakis, and Part Two followed him deeper into the desert with the Fremen. A short recap of both is plenty to walk in feeling ready."
-        },
-        light: {
-          videos: [{ id: "8g18jFHCLXk", title: "Dune | Official Main Trailer", channel: "Warner Bros." }, { id: "Way9Dexny3w", title: "Dune: Part Two | Official Trailer", channel: "Warner Bros." }],
-          read: "You know Arrakis well, so keep it light. Put on the Dune soundtrack, picture those huge desert shots, and think about your favorite moment from the first two movies."
-        }
-      },
-      excited: {
-        worms: "You're here for the sandworms, so listen for the rumble whenever the desert starts to shake.",
-        characters: "You're here for the characters, so watch how each of them changes as the story goes on.",
-        visuals: "You're here for the look and the music, so turn the sound up and enjoy the desert shots.",
-        fun: "You're here for a fun night, so relax and enjoy the popcorn."
-      },
-      snacks: "Make a desert snack spread: cinnamon-sugar popcorn or churros, dates, and a warm spiced chai or cinnamon drink.",
-      rewatch: "Throw on the sandworm riding scene from Dune: Part Two in the background while you get set up."
+      note: "Part Three draws mostly from Frank Herbert's book Dune Messiah, and it picks up well after Part Two.",
+      newbie: ["none", "idk"], headStart: ["part1"],
+      night: "Make a desert snack spread: cinnamon-sugar popcorn or churros, dates, and a warm spiced chai or cinnamon drink. Then pick a comfy seat and get ready for opening night.",
+      catchup: { id: "wWgxu9sWDTI", title: "The Only Recap You Need Before Dune: Part Three", channel: "Looper" },
+      trailer: { id: "NdvqHc56lE0", title: "Dune: Part Three | Official Trailer", channel: "Warner Bros." },
+      order: ["atreides", "spice", "fremen", "bene", "visions", "throne", "chani"],
+      topics: {
+        atreides: { name: "House Atreides, the Harkonnens and the Emperor", why: "In the first movie, the Emperor secretly teams up with House Harkonnen to destroy House Atreides and take back Arrakis. Paul and his mother Jessica survive and escape into the desert.", video: { id: "55kW6cbLTOk", title: "Dune Explained: Unraveling the Emperor's Betrayal of Duke Leto", channel: "Collider" } },
+        spice: { name: "Arrakis and spice", why: "Arrakis is a desert planet, and it's the source of spice, a rare substance that makes travel between the stars possible. Whoever controls Arrakis controls enormous power.", video: { id: "YUP3vA-Hq_k", title: "Dune | Filmbooks: The Spice Melange | Warner Bros. Entertainment", channel: "Warner Bros. Entertainment" } },
+        fremen: { name: "The Fremen", why: "The Fremen are the tough people of the Arrakis desert. Paul joins them, and many come to believe he is their long-promised leader.", video: { id: "EJH8YqycpYE", title: "The Backstory Of Dune's Fremen Fully Explained", channel: "Looper" } },
+        bene: { name: "The Bene Gesserit", why: "The Bene Gesserit are a secret sisterhood with special training who make long-term plans and shape powerful family lines. Paul's mother Jessica is one of them.", video: { id: "Fp877uyHYgc", title: "How the Bene Gesserit Got Their Power | Dune: Prophecy | Max", channel: "HBO Max" } },
+        visions: { name: "Paul's visions and the holy war", why: "Paul sees visions of possible futures, and the worst one is a holy war fought across the galaxy in his name. By the end of Part Two, that war is starting.", video: { id: "_3O9Z7VkdvA", title: "Dune: Paul’s Dreams And Visions Explained", channel: "ScreenRant" } },
+        throne: { name: "Paul takes the throne", why: "By the end of Part Two, Paul has taken the Emperor's throne, and he plans to marry the Emperor's daughter, Princess Irulan, to make his claim official.", video: { id: "hoP_ZZbqwRs", title: "The Ending Of Dune 2 Explained", channel: "Looper" } },
+        chani: { name: "Paul and Chani", why: "Chani loves Paul, but she doesn't like where his choices are taking him. At the end of Part Two, she walks away from him.", video: { id: "PV6kRT_CXSU", title: "The Chani Problem: Understanding Villeneuve's Biggest Dune Change", channel: "The Understory" } }
+      }
     }
   };
-
-  var WATCH_TIPS = {
-    theater: "Going opening weekend? Grab your tickets early and get there in time for the trailers.",
-    home: "Watching at home? Dim the lights, turn up the sound, and make your couch the best seat in the house.",
-    unsure: "Not sure where you'll watch yet? Either way works. Just make it comfy."
-  };
-
-  // Avengers plan: one topic per plot question. Wrong or "I don't know" answers add that topic.
-  var AV_TOPICS = {
-    tva: { name: "The TVA", why: "The TVA (Time Variance Authority) is a secret office that keeps time on one path. It shows up in Loki, and it's the doorway into Marvel's multiverse story.", video: { id: "2ySdrMM0Jbg", title: "The TVA | Marvel Studios' Legends", channel: "Marvel Entertainment" } },
-    endgame: { name: "Endgame and Steve Rogers", why: "In Endgame, the Avengers travel through time to undo Thanos's snap, and Steve Rogers stays in the past with Peggy Carter. His choice is a big part of his story now.", video: { id: "oeJ6PoADyYs", title: "Avengers: Endgame Explained In 10 Minutes", channel: "Collider" } },
-    incursions: { name: "Incursions", why: "An incursion is when two universes crash into each other and one gets destroyed. It's one of the biggest ideas in Marvel's multiverse stories.", video: { id: "Eoe8S4Lw0Zo", title: "Why You NEED to Watch Multiverse of Madness Before Avengers: Doomsday", channel: "Marvel by Bob" } },
-    ff: { name: "The Fantastic Four", why: "The Fantastic Four are Marvel's first family of heroes: Reed, Sue, Johnny and Ben. They come from a different universe, with its own version of Earth.", video: { id: "n-h0pIi_qLc", title: "The Only Recap You Need Before The Fantastic Four: First Steps", channel: "Looper" } },
-    doom: { name: "Doctor Doom", why: "Doctor Doom is one of Marvel's biggest villains, a genius who is also a sorcerer. Robert Downey Jr. plays him, and he first showed up at the end of The Fantastic Four: First Steps.", video: { id: "GcFCIcatNc8", title: "Doctor Doom's Surprising Origins!", channel: "Marvel Entertainment" } },
-    newav: { name: "The New Avengers", why: "In Thunderbolts*, a team of misfit antiheroes is shown to the public as the New Avengers. Meanwhile, Sam Wilson (Captain America) is putting together his own Avengers team.", video: { id: "Kz42ozAEb48", title: "Avengers vs New Avengers: Thunderbolts Post Credit Scene Explained!", channel: "PJ Explained" } },
-    xmen: { name: "The X-Men", why: "The X-Men are a team of mutants, and some of the original movie actors are coming back, like Patrick Stewart as Professor X and Ian McKellen as Magneto. You don't need every movie, just know who they are.", video: { id: "h0kVT73AxPw", title: "X-Men RECAP: All Original Movies", channel: "Man of Recaps" } }
-  };
-  var AV_ORDER = ["tva", "endgame", "incursions", "ff", "doom", "newav", "xmen"];
-  var AV_CATCHUP = { id: "vz0jeesUXhc", title: "Marvel RECAP before Avengers: Doomsday", channel: "Man of Recaps" };
-  var AV_TRAILER = { id: "irVNGjRFZGk", title: "Avengers: Doomsday | Official Trailer | In Theaters December 18", channel: "Marvel Entertainment" };
-  var PLAN_AV_NIGHT = "Build a hero snack board: popcorn, green grapes or green candy, and a drink in your favorite hero's colors. Then pick a comfy seat and get ready for opening night.";
-
-  function vibeActivity(movie, vibe) {
-    var p = PLAN[movie];
-    if (vibe === "snacks") return p.snacks;
-    if (vibe === "rewatch") return p.rewatch;
-    if (vibe === "friends") return "Start a friendly prediction game: everyone writes down one guess about the movie, folds it up, and you compare after the credits. No spoilers allowed before then.";
-    if (vibe === "solo") return "Make it your own premiere: comfy seat, your favorite drink, phone on silent, and no interruptions.";
-    return "Pick a cozy spot, grab your favorite snacks, and make it a proper movie night.";
-  }
-
-  // How familiar someone is: newcomers and fuzzy memories get the essentials,
-  // people who know the story well get a light refresher, everyone else gets a recap.
-  function planLevel(movie, a) {
-    var few = a.seen === "none" || (movie === "avengers" ? a.seen === "few" : a.seen === "part1");
-    var lots = movie === "avengers" ? (a.seen === "most" || a.seen === "all") : (a.seen === "both" || a.seen === "classic");
-    if (a.seen === "none" || a.memory === "fuzzy") return "essentials";
-    if (lots && a.memory === "great") return "light";
-    if (few && a.memory !== "great") return "essentials";
-    return "refresher";
-  }
 
   function addSection(parent, title) {
     var sec = document.createElement("section");
@@ -378,113 +370,80 @@
     return wrap;
   }
 
-  function renderDunePlan(a, skipped) {
-    var p = PLAN.dune;
-    var level = skipped ? "refresher" : planLevel("dune", a);
-    var body = document.getElementById("plan-body");
-    document.getElementById("plan-intro").textContent = skipped
-      ? "No quiz? No problem. Here's a solid all-around plan to get you ready for " + p.name + "."
-      : "Based on your answers, here's a fun, easy way to get ready for " + p.name + ".";
-
-    var sec = addSection(body, "Watch these");
-    p.level[level].videos.slice(0, 2).forEach(function (v) { sec.appendChild(videoLink(v, "Watch")); });
-
-    sec = addSection(body, "A quick read");
-    addText(sec, p.level[level].read);
-    if (!skipped && p.excited[a.excited]) addText(sec, p.excited[a.excited], "plan-note");
-
-    sec = addSection(body, "Before movie night");
-    addText(sec, vibeActivity("dune", skipped ? null : a.vibe));
-    if (!skipped && WATCH_TIPS[a.watch]) addText(sec, WATCH_TIPS[a.watch], "plan-note");
+  function topicCard(t) {
+    var card = document.createElement("div");
+    card.className = "topic";
+    var h = document.createElement("h4");
+    h.textContent = t.name;
+    card.appendChild(h);
+    addText(card, t.why);
+    card.appendChild(videoLink(t.video, "Watch"));
+    return card;
   }
 
-  // Avengers: a topic is "got it" only when answered correctly. Wrong or "I don't know" adds that topic's explainer and video.
-  function avengersResults(answers) {
+  // A topic counts as "got it" only when its question was answered correctly.
+  function planResults(movie, answers) {
+    var cfg = PLANS[movie];
     var correct = {};
-    QUIZZES.avengers.forEach(function (item, i) {
+    QUIZZES[movie].forEach(function (item, i) {
       item.a.forEach(function (ans) { if (ans.correct && answers[i] === ans.value) correct[item.id] = true; });
     });
     var needs = [], solid = [];
-    AV_ORDER.forEach(function (id) { (correct[id] ? solid : needs).push(id); });
+    cfg.order.forEach(function (id) { (correct[id] ? solid : needs).push(id); });
     return { needs: needs, solid: solid };
   }
 
-  function renderAvengersPlan(a, skipped, rawAnswers) {
+  function renderPlan() {
+    var movie = state.movie;
+    var cfg = PLANS[movie];
+    var quiz = state.quiz || { answers: [], status: "skipped" };
+    var skipped = quiz.status === "skipped";
+    var seen = quiz.answers[0] || null;
     var body = document.getElementById("plan-body");
     var intro = document.getElementById("plan-intro");
     var sec;
+    body.innerHTML = "";
 
     if (skipped) {
-      intro.textContent = "No quiz? No problem. Here's a good all-around plan to get you ready for Avengers: Doomsday.";
+      intro.textContent = "No quiz? No problem. Here's a good all-around plan to get you ready for " + cfg.name + ".";
       sec = addSection(body, "Start here");
       addText(sec, "One video that catches you up on the whole story:");
-      sec.appendChild(videoLink(AV_CATCHUP, "Watch"));
+      sec.appendChild(videoLink(cfg.catchup, "Watch"));
       sec = addSection(body, "The main topics");
-      AV_ORDER.forEach(function (id) {
-        var t = AV_TOPICS[id];
-        var card = document.createElement("div");
-        card.className = "topic";
-        var h = document.createElement("h4");
-        h.textContent = t.name;
-        card.appendChild(h);
-        addText(card, t.why);
-        card.appendChild(videoLink(t.video, "Watch"));
-        sec.appendChild(card);
-      });
+      cfg.order.forEach(function (id) { sec.appendChild(topicCard(cfg.topics[id])); });
     } else {
-      var res = avengersResults(rawAnswers);
-      var newbie = a.seen === "none" || a.seen === "idk";
+      var res = planResults(movie, quiz.answers);
       intro.textContent = res.needs.length === 0
-        ? "Nice. You know your Marvel story."
-        : "Based on your answers, here's what to catch up on before Avengers: Doomsday.";
+        ? "Nice. You know your story."
+        : "Based on your answers, here's what to catch up on before " + cfg.name + ".";
 
-      if (newbie) {
+      if (cfg.newbie.indexOf(seen) !== -1) {
         sec = addSection(body, "Quick catch-up");
         addText(sec, "New to all this, or not sure? No stress. This one video covers the big picture, so you can walk in with the basics.");
-        sec.appendChild(videoLink(AV_CATCHUP, "Watch"));
-      } else if (a.seen === "few" && res.needs.length > 0) {
+        sec.appendChild(videoLink(cfg.catchup, "Watch"));
+      } else if (cfg.headStart.indexOf(seen) !== -1 && res.needs.length > 0) {
         sec = addSection(body, "You've got a head start");
-        addText(sec, "You've seen a few of the big ones, so you don't need the whole story. Just the picks below.");
+        addText(sec, "You've seen some of it already, so you don't need the whole story. Just the picks below.");
       }
 
       if (res.needs.length === 0) {
         sec = addSection(body, "You're solid");
         addText(sec, "You nailed every story question. No homework for you. Just enjoy the movie.");
         addText(sec, "Optional, only if you want to see footage from the movie: the official trailer.", "plan-note");
-        sec.appendChild(videoLink(AV_TRAILER, "Watch"));
+        sec.appendChild(videoLink(cfg.trailer, "Watch"));
       } else {
         sec = addSection(body, "Brush up on these");
-        res.needs.forEach(function (id) {
-          var t = AV_TOPICS[id];
-          var card = document.createElement("div");
-          card.className = "topic";
-          var h = document.createElement("h4");
-          h.textContent = t.name;
-          card.appendChild(h);
-          addText(card, t.why);
-          card.appendChild(videoLink(t.video, "Watch"));
-          sec.appendChild(card);
-        });
+        res.needs.forEach(function (id) { sec.appendChild(topicCard(cfg.topics[id])); });
         if (res.solid.length > 0) {
           sec = addSection(body, "You're solid on");
-          addText(sec, res.solid.map(function (id) { return AV_TOPICS[id].name; }).join(", ") + ". Nothing extra needed there.");
+          addText(sec, res.solid.map(function (id) { return cfg.topics[id].name; }).join(", ") + ". Nothing extra needed there.");
         }
       }
     }
 
+    if (cfg.note) addText(body, cfg.note, "plan-note plan-footnote");
     sec = addSection(body, "Before movie night");
-    addText(sec, PLAN_AV_NIGHT);
-  }
-
-  function renderPlan() {
-    var quiz = state.quiz || { answers: [], status: "skipped" };
-    var a = {};
-    QUIZZES[state.movie].forEach(function (item, i) { a[item.id] = quiz.answers[i] || null; });
-    var skipped = quiz.status === "skipped";
-    var body = document.getElementById("plan-body");
-    body.innerHTML = "";
-    if (state.movie === "avengers") renderAvengersPlan(a, skipped, quiz.answers);
-    else renderDunePlan(a, skipped);
+    addText(sec, cfg.night);
   }
 
   function retakeQuiz() {

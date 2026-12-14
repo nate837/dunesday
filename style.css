@@ -366,3 +366,5 @@ footer {
 .topic h4 { margin: 0 0 0.4rem; font-size: 1.05rem; }
 .topic p { margin: 0 0 0.5rem; }
 .topic p:last-child { margin-bottom: 0; }
+
+.plan-footnote { margin: 1rem 0 0; text-align: center; }
