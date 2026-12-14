@@ -338,3 +338,31 @@ footer {
 @media (max-width: 560px) {
   .card { padding: 1.25rem 1rem; }
 }
+
+/* Plan videos and topics */
+.plan-video { margin: 0.5rem 0 0; }
+.plan-video a {
+  color: var(--card-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.plan-video a:hover { text-decoration-thickness: 3px; }
+.plan-video a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.plan-channel { opacity: 0.85; }
+
+.topic {
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.7rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+}
+.topic:last-child { margin-bottom: 0; }
+.topic h4 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.topic p { margin: 0 0 0.5rem; }
+.topic p:last-child { margin-bottom: 0; }

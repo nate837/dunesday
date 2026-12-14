@@ -18,6 +18,12 @@ Live site: https://nate837.github.io/dunesday/
 - Newcomers get the basics, people who remember the story well get a light refresher, and everyone else gets a quick recap. Skipping the quiz gives a good default plan for the picked movie.
 - A "Retake quiz" button. "Switch movie" still clears the pick and the answers.
 
+**Marvel plot quiz and video plan (Avengers side)**
+- The Avengers quiz is now 8 questions: how many Marvel movies you've seen, then 7 story questions (TVA, Endgame and Steve, incursions, the Fantastic Four, Doctor Doom, Thunderbolts*/New Avengers, the X-Men). Every question has an "I don't know" option.
+- The plan only covers topics you got wrong or didn't know: a short plain-English explainer plus a real YouTube video link for each. Topics you got right are listed as "You're solid on". All right means "You're solid" with an optional trailer. Newcomers also get a catch-up video.
+- Dune's plan now links real recap and trailer videos instead of search phrases.
+- Sources used to pick the topics: marvel.com (Avengers: Doomsday page and cast), NME's list of what to watch before Doomsday, and Polygon's Doomsday prep guide. Every video link was checked with YouTube's oEmbed.
+
 ## Files
 - `index.html` - the page
 - `style.css` - layout and themes
