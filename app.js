@@ -1,5 +1,5 @@
 /* Dunesday app. Session 1: countdown, movie pick, themes. Session 2: quiz + skip.
-   Session 3 will add the prep plan to showPlan(), using Dunesday.getQuiz(). */
+   Session 3: prep plan built from Dunesday.getQuiz(). */
 (function () {
   "use strict";
 
@@ -247,11 +247,161 @@
     renderQuestion(false);
   }
 
+  // ---- Prep plan (Session 3) ----
+  var PLAN = {
+    avengers: {
+      name: "Avengers: Doomsday",
+      level: {
+        essentials: {
+          videos: ["Marvel movies in order beginners guide", "Avengers movies recap for beginners"],
+          read: "Start with the basics: the Avengers are a crew of heroes who team up when one hero can't handle the threat alone. Get to know the core team (Iron Man, Captain America, Thor, Hulk, Black Widow and Hawkeye) and you'll follow along just fine. No need to watch everything."
+        },
+        refresher: {
+          videos: ["Avengers Endgame recap", "Marvel timeline recap before Doomsday"],
+          read: "Quick refresher: after the big battles of Infinity War and Endgame, the Marvel heroes are spread out, with new faces joining and old teams changed. A short recap of where everyone ended up is all you need to feel caught up."
+        },
+        light: {
+          videos: ["best Avengers team up moments", "Avengers funniest moments compilation"],
+          read: "You know this world, so keep it light. Think about your favorite Avengers moment and which heroes you'd love to see share the screen. That's half the fun of a big team-up movie."
+        }
+      },
+      excited: {
+        heroes: "You're here for the team-ups, so keep an eye out for who's standing next to whom. Those moments are usually the best part.",
+        villain: "You're here for the big bad, so enjoy the slow build whenever the villain shows up.",
+        action: "You're here for the action, so grab a good seat and enjoy the ride.",
+        fun: "You're here for a fun night, so relax and enjoy the popcorn."
+      },
+      snacks: "Build a hero snack board: popcorn, green grapes or green candy, and a drink in your favorite hero's colors.",
+      rewatch: "Throw on a favorite Avengers scene or the first Avengers movie in the background while you get the snacks ready."
+    },
+    dune: {
+      name: "Dune: Part Three",
+      level: {
+        essentials: {
+          videos: ["Dune explained for beginners", "Dune Part One recap"],
+          read: "Start with the basics: Dune is set on Arrakis, a desert planet that is the only source of \"spice,\" the most valuable substance in the universe. Meet Paul Atreides and his family, the desert people called the Fremen, and the giant sandworms. That's the core of it."
+        },
+        refresher: {
+          videos: ["Dune Part Two recap in 10 minutes", "Dune Part One and Two recap"],
+          read: "Quick refresher: Part One brought Paul to Arrakis, and Part Two followed him deeper into the desert with the Fremen. A short recap of both is plenty to walk in feeling ready."
+        },
+        light: {
+          videos: ["Dune best scenes compilation", "Dune soundtrack full album"],
+          read: "You know Arrakis well, so keep it light. Put on the Dune soundtrack, picture those huge desert shots, and think about your favorite moment from the first two movies."
+        }
+      },
+      excited: {
+        worms: "You're here for the sandworms, so listen for the rumble whenever the desert starts to shake.",
+        characters: "You're here for the characters, so watch how each of them changes as the story goes on.",
+        visuals: "You're here for the look and the music, so turn the sound up and enjoy the desert shots.",
+        fun: "You're here for a fun night, so relax and enjoy the popcorn."
+      },
+      snacks: "Make a desert snack spread: cinnamon-sugar popcorn or churros, dates, and a warm spiced chai or cinnamon drink.",
+      rewatch: "Throw on the sandworm riding scene from Dune: Part Two in the background while you get set up."
+    }
+  };
+
+  var WATCH_TIPS = {
+    theater: "Going opening weekend? Grab your tickets early and get there in time for the trailers.",
+    home: "Watching at home? Dim the lights, turn up the sound, and make your couch the best seat in the house.",
+    unsure: "Not sure where you'll watch yet? Either way works. Just make it comfy."
+  };
+
+  function vibeActivity(movie, vibe) {
+    var p = PLAN[movie];
+    if (vibe === "snacks") return p.snacks;
+    if (vibe === "rewatch") return p.rewatch;
+    if (vibe === "friends") return "Start a friendly prediction game: everyone writes down one guess about the movie, folds it up, and you compare after the credits. No spoilers allowed before then.";
+    if (vibe === "solo") return "Make it your own premiere: comfy seat, your favorite drink, phone on silent, and no interruptions.";
+    return "Pick a cozy spot, grab your favorite snacks, and make it a proper movie night.";
+  }
+
+  // How familiar someone is: newcomers and fuzzy memories get the essentials,
+  // people who know the story well get a light refresher, everyone else gets a recap.
+  function planLevel(movie, a) {
+    var few = a.seen === "none" || (movie === "avengers" ? a.seen === "few" : a.seen === "part1");
+    var lots = movie === "avengers" ? (a.seen === "most" || a.seen === "all") : (a.seen === "both" || a.seen === "classic");
+    if (a.seen === "none" || a.memory === "fuzzy") return "essentials";
+    if (lots && a.memory === "great") return "light";
+    if (few && a.memory !== "great") return "essentials";
+    return "refresher";
+  }
+
+  function addSection(parent, title) {
+    var sec = document.createElement("section");
+    sec.className = "plan-section";
+    var h = document.createElement("h3");
+    h.textContent = title;
+    sec.appendChild(h);
+    parent.appendChild(sec);
+    return sec;
+  }
+
+  function addText(parent, text, cls) {
+    var el = document.createElement("p");
+    if (cls) el.className = cls;
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function renderPlan() {
+    var quiz = state.quiz || { answers: [], status: "skipped" };
+    var a = {};
+    QUIZZES[state.movie].forEach(function (item, i) { a[item.id] = quiz.answers[i] || null; });
+    var skipped = quiz.status === "skipped";
+    var movie = state.movie;
+    var p = PLAN[movie];
+    var level = skipped ? "refresher" : planLevel(movie, a);
+    var body = document.getElementById("plan-body");
+    body.innerHTML = "";
+
+    document.getElementById("plan-intro").textContent = skipped
+      ? "No quiz? No problem. Here's a solid all-around plan to get you ready for " + p.name + "."
+      : "Based on your answers, here's a fun, easy way to get ready for " + p.name + ".";
+
+    // 1-2 YouTube ideas, shown as plain search phrases (no links).
+    var videos = p.level[level].videos.slice();
+    var sec = addSection(body, "Watch ideas");
+    var ul = document.createElement("ul");
+    ul.className = "plan-videos";
+    videos.slice(0, 2).forEach(function (v) {
+      var li = document.createElement("li");
+      var label = document.createElement("span");
+      label.className = "search-label";
+      label.textContent = "Search on YouTube: ";
+      var phrase = document.createElement("span");
+      phrase.className = "search-phrase";
+      phrase.textContent = "\u201c" + v + "\u201d";
+      li.appendChild(label);
+      li.appendChild(phrase);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+
+    // Short, fun reading.
+    sec = addSection(body, "A quick read");
+    addText(sec, p.level[level].read);
+    if (!skipped && p.excited[a.excited]) addText(sec, p.excited[a.excited], "plan-note");
+
+    // Movie-night activity that matches the vibe answer.
+    sec = addSection(body, "Before movie night");
+    addText(sec, vibeActivity(movie, skipped ? null : a.vibe));
+    if (!skipped && WATCH_TIPS[a.watch]) addText(sec, WATCH_TIPS[a.watch], "plan-note");
+  }
+
+  function retakeQuiz() {
+    if (!state.movie) return;
+    state.quiz = newQuiz(state.movie);
+    saveQuiz();
+    showQuiz();
+    document.getElementById("quiz-question").focus();
+  }
+
   function showPlan() {
     fillMovieNames();
+    renderPlan();
     showStep("plan");
-    // Session 3: build the prep plan here for state.movie, using state.quiz
-    // (answers by question id, and status "done" or "skipped").
   }
 
   function pickMovie(movie) {
@@ -281,6 +431,7 @@
   document.getElementById("switch-movie-plan").addEventListener("click", switchMovie);
   backBtn.addEventListener("click", goBack);
   document.getElementById("skip-quiz").addEventListener("click", skipQuiz);
+  document.getElementById("retake-quiz").addEventListener("click", retakeQuiz);
 
   // Start: restore a saved pick (and quiz), otherwise show the movie pick.
   state.movie = loadMovie();
@@ -294,7 +445,7 @@
     nextTarget: nextTarget,
     quizzes: QUIZZES,
     getState: function () { return { movie: state.movie, step: state.step }; },
-    // For Session 3: { movie, answers: { seen, memory, excited, watch, vibe }, status } or null.
+    // { movie, answers: { seen, memory, excited, watch, vibe }, status } or null.
     getQuiz: function () {
       if (!state.movie || !state.quiz) return null;
       var byId = {};

@@ -13,14 +13,14 @@ Live site: https://nate837.github.io/dunesday/
 - A quick, spoiler-free quiz of 5 questions for each movie, one question at a time, with "2 of 5" progress and a Back button.
 - "Skip to my prep plan" works at any point. Answers (or the skipped flag) are saved in the browser for Session 3.
 - "Switch movie" clears the pick and the quiz answers.
-- A placeholder for the prep plan.
-
-## Coming next
-- Session 3: a personal prep plan.
+**Session 3**
+- A personal prep plan built from the quiz answers: 1-2 YouTube ideas shown as plain "Search on YouTube:" phrases (no links), a short fun read, and a movie-night activity that matches the vibe answer.
+- Newcomers get the basics, people who remember the story well get a light refresher, and everyone else gets a quick recap. Skipping the quiz gives a good default plan for the picked movie.
+- A "Retake quiz" button. "Switch movie" still clears the pick and the answers.
 
 ## Files
 - `index.html` - the page
 - `style.css` - layout and themes
-- `app.js` - countdown, movie pick, themes, quiz
+- `app.js` - countdown, movie pick, themes, quiz, prep plan
 
 Plain HTML, CSS and JavaScript. No build step.

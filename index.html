@@ -53,9 +53,13 @@
         <p class="picked">You're prepping for <strong id="picked-movie-plan"></strong></p>
         <button type="button" class="switch-btn" id="switch-movie-plan">Switch movie</button>
       </div>
-      <div class="card" id="plan-card">
-        <h2 id="plan-heading">Your prep plan is coming next</h2>
-        <p>Your answers are saved. Your personal prep plan will show up here soon.</p>
+      <div class="card plan-card" id="plan-card">
+        <h2 id="plan-heading" tabindex="-1">Your Dunesday prep plan</h2>
+        <p class="plan-intro" id="plan-intro"></p>
+        <div id="plan-body"></div>
+        <div class="plan-actions">
+          <button type="button" class="switch-btn" id="retake-quiz">Retake quiz</button>
+        </div>
       </div>
     </section>
   </main>
